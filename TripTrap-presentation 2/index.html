@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRIP TRAP — Le voyage (soutenance finale)</title>
+<style>
+@font-face{font-family:'Anton';src:url('fonts/Anton-Regular.ttf') format('truetype');font-weight:400}
+@font-face{font-family:'DM Sans';src:url('fonts/DMSans[opsz,wght].ttf') format('truetype');font-weight:100 1000;font-style:normal}
+@font-face{font-family:'Lora';src:url('fonts/Lora-Variable.ttf') format('truetype');font-weight:400 700;font-style:normal}
+@font-face{font-family:'Lora';src:url('fonts/Lora-Italic-Variable.ttf') format('truetype');font-weight:400 700;font-style:italic}
+@font-face{font-family:'Anonymous Pro';src:url('fonts/AnonymousPro-Regular.ttf') format('truetype');font-weight:400}
+@font-face{font-family:'Anonymous Pro';src:url('fonts/AnonymousPro-Bold.ttf') format('truetype');font-weight:700}
+
+:root{--hall:#1A1512;--hall2:#2A211B;--cream:#F3E6D3;--paper:#EADBC3;--orange:#F07A2B;--orange-d:#8A3F12;--gold:#F2C14E;--ink:#1E1410;--beige:#C9B49A;--muted:#A8927A;--ok:#9BD27A;--red:#FF6B5E}
+section{width:1920px;height:1080px;box-sizing:border-box;padding:104px 112px;position:relative;overflow:hidden;font-family:'DM Sans',sans-serif;color:var(--cream);background:var(--hall);display:flex;flex-direction:column}
+section.cream{background:var(--cream);color:var(--ink)}
+section.orange{background:var(--orange);color:var(--ink)}
+.label{font-family:'Anonymous Pro',monospace;font-size:28px;letter-spacing:6px;text-transform:uppercase;color:var(--orange);margin:0}
+.cream .label{color:var(--orange-d)}
+.orange .label{color:var(--ink)}
+.h{font-family:'Anton',sans-serif;font-weight:400;font-size:112px;line-height:1.02;margin:18px 0 0;letter-spacing:1px;text-transform:uppercase}
+.h .o{color:var(--orange)}
+.lead{font-size:38px;line-height:1.35;margin:28px 0 0;max-width:1300px}
+.cream .lead{color:#4A3426}
+.small{font-size:26px;line-height:1.4;margin:0;color:var(--beige)}
+.cream .small{color:#6B5040}
+.foot{position:absolute;left:112px;right:112px;bottom:56px;display:flex;justify-content:space-between}
+.foot p{font-family:'Anonymous Pro',monospace;font-size:24px;letter-spacing:3px;margin:0;color:var(--muted)}
+.cream .foot p{color:#8C7360}
+/* cover */
+.logo{font-family:'Anton',sans-serif;font-size:300px;line-height:.9;margin:0;color:var(--cream);text-shadow:12px 12px 0 var(--orange)}
+.cover-grid{display:flex;justify-content:space-between;align-items:flex-end;flex:1}
+.board{width:700px;background:#120E0B;border:3px solid #3A2E25;padding:26px 30px;display:flex;flex-direction:column;gap:6px}
+.brow{display:flex;justify-content:space-between;border-bottom:2px solid #2A211B;padding:8px 0}
+.brow p{font-family:'Anonymous Pro',monospace;font-size:30px;margin:0;color:var(--gold);letter-spacing:2px}
+.brow .hd{color:var(--muted);font-size:24px}
+.brow .ok{color:var(--ok)}.brow .late{color:var(--orange)}.brow .bad{color:var(--red)}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+/* announcement */
+.announce{font-family:'Lora',serif;font-style:italic;font-size:76px;line-height:1.22;margin:40px 0 0;max-width:1560px;color:var(--ink)}
+.announce .hl{color:var(--orange-d);font-style:normal;font-family:'Anton',sans-serif;letter-spacing:1px}
+.ding{display:flex;gap:16px;align-items:center}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--orange)}
+/* safety card */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px}
+.card{background:#FFF8EC;border:3px solid var(--ink);border-radius:22px;padding:34px 30px;display:flex;flex-direction:column;gap:18px}
+.keys{display:flex;gap:12px}
+.key{min-width:92px;height:92px;padding:0 18px;box-sizing:border-box;border:4px solid var(--ink);border-bottom-width:10px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--cream)}
+.key p{font-family:'Anton',sans-serif;font-size:46px;margin:0;color:var(--ink)}
+.card h3{font-family:'Anton',sans-serif;font-weight:400;font-size:48px;margin:0;text-transform:uppercase;color:var(--ink)}
+.card .small{font-size:26px}
+.band{margin-top:40px;background:var(--ink);border-radius:22px;padding:30px 40px;display:flex;gap:30px;align-items:center}
+.band p{margin:0;font-size:34px;color:var(--cream);line-height:1.35}
+.band .warn{font-family:'Anton',sans-serif;font-size:64px;color:var(--orange)}
+/* boarding pass */
+.pass{margin-top:52px;display:flex;height:560px;filter:drop-shadow(0 30px 0 rgba(0,0,0,.35))}
+.pass-main{flex:1;background:var(--cream);border-radius:28px 0 0 28px;display:flex;flex-direction:column;overflow:hidden}
+.pass-top{background:var(--orange);padding:26px 44px;display:flex;justify-content:space-between;align-items:center}
+.pass-top p{margin:0;font-family:'Anton',sans-serif;font-size:44px;color:var(--ink);letter-spacing:2px}
+.pass-top .sub{font-family:'Anonymous Pro',monospace;font-size:26px;letter-spacing:4px}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 40px;padding:40px 44px}
+.f p{margin:0}
+.f .k{font-family:'Anonymous Pro',monospace;font-size:24px;letter-spacing:4px;color:#6B5040}
+.f .v{font-family:'Anton',sans-serif;font-size:56px;color:var(--ink);line-height:1.1;text-transform:uppercase}
+.pass-stub{width:420px;background:var(--paper);border-left:6px dashed #B59C80;border-radius:0 28px 28px 0;padding:40px 36px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+.pass-stub .v{font-size:46px}
+.barcode{height:110px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 10px,var(--ink) 10px 12px,transparent 12px 20px,var(--ink) 20px 28px,transparent 28px 32px)}
+/* screen slides */
+.screen{width:1500px;height:850px;object-fit:contain;image-rendering:pixelated;border:6px solid #3A2E25;border-radius:18px;align-self:center}
+.cap-row{display:flex;justify-content:space-between;align-items:flex-end}
+/* world */
+section.world{padding:72px 80px;flex-direction:row;gap:64px;align-items:center}
+.hublot{width:1180px;height:669px;object-fit:cover;image-rendering:pixelated;border:22px solid var(--cream);border-radius:72px;box-shadow:0 0 0 10px #3A2E25,0 30px 60px rgba(0,0,0,.55);flex:none}
+.side{flex:1;display:flex;flex-direction:column;gap:22px;height:100%;justify-content:center}
+.country{font-family:'Anton',sans-serif;font-size:118px;line-height:1;margin:0;text-transform:uppercase;color:var(--cream)}
+.meta{display:flex;align-items:center;gap:18px}
+.meta img{image-rendering:pixelated}
+.flag{height:48px;width:auto}
+.bomb{width:40px;height:40px}
+.hostess{font-family:'Lora',serif;font-style:italic;font-size:34px;line-height:1.35;margin:0;color:var(--cream)}
+.goal{display:flex;align-items:center;gap:20px;background:#120E0B;border-radius:18px;padding:14px 22px}
+.goal img{width:84px;height:84px;image-rendering:pixelated}
+.goal p{margin:0;font-size:28px;line-height:1.3;color:var(--beige)}
+.goal b{color:var(--gold);font-weight:700}
+.traps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.traps li{font-size:27px;line-height:1.3;color:var(--cream);padding-left:34px;position:relative}
+.traps li::before{content:'';position:absolute;left:0;top:12px;width:16px;height:16px;background:var(--orange);transform:rotate(45deg)}
+.taunt{font-family:'Anonymous Pro',monospace;font-size:26px;margin:0;color:var(--orange);border-left:6px solid var(--orange);padding-left:18px}
+/* death */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:60px}
+.tcard{border:3px solid #3A2E25;border-radius:24px;padding:40px 36px;display:flex;flex-direction:column;gap:22px;background:#221A15}
+.big{font-family:'Anton',sans-serif;font-size:120px;line-height:1;margin:0;color:var(--orange)}
+.tcard h3{font-family:'Anton',sans-serif;font-weight:400;font-size:46px;margin:0;text-transform:uppercase;color:var(--cream)}
+.tcard .small{font-size:28px}
+/* medals */
+.two{display:flex;gap:72px;align-items:center;flex:1}
+.medals{display:flex;flex-direction:column;gap:26px;width:560px;flex:none}
+.medal{display:flex;align-items:center;gap:26px}
+.medal img{width:120px;height:120px;image-rendering:pixelated}
+.medal h3{font-family:'Anton',sans-serif;font-weight:400;font-size:52px;margin:0;color:var(--ink);text-transform:uppercase}
+.medal p{margin:0;font-size:28px;color:#6B5040}
+.shot{width:1040px;height:589px;object-fit:contain;image-rendering:pixelated;border-radius:18px;border:6px solid var(--ink)}
+/* cockpit */
+.code{font-family:'Anonymous Pro',monospace;font-size:30px;line-height:1.45;background:#120E0B;color:var(--cream);border-radius:22px;padding:36px 40px;margin:0;white-space:pre;border:3px solid #3A2E25}
+.code .k{color:var(--orange)}.code .c{color:var(--muted)}.code .t{color:var(--gold)}
+.patterns{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1}
+.pat{border:3px solid #3A2E25;border-radius:20px;padding:22px 26px;display:flex;flex-direction:column;gap:6px}
+.pat h3{font-family:'Anton',sans-serif;font-weight:400;font-size:38px;margin:0;color:var(--gold);text-transform:uppercase}
+.pat p{margin:0;font-size:25px;line-height:1.35;color:var(--beige)}
+.stats{display:flex;gap:56px;margin-top:36px}
+.stat .n{font-family:'Anton',sans-serif;font-size:92px;line-height:1;margin:0;color:var(--orange)}
+.stat .l{font-size:26px;margin:4px 0 0;color:var(--beige)}
+/* crew */
+.lineup{width:1600px;height:320px;object-fit:contain;image-rendering:pixelated;align-self:center;margin-top:20px}
+.crew{display:flex;justify-content:center;gap:120px;margin-top:30px}
+.crew p{font-family:'Anton',sans-serif;font-size:84px;margin:0;color:var(--cream);text-transform:uppercase}
+/* final */
+.giant{font-family:'Anton',sans-serif;font-size:220px;line-height:.95;margin:0;color:var(--ink);text-transform:uppercase}
+.cmd{font-family:'Anonymous Pro',monospace;font-size:34px;background:var(--ink);color:var(--gold);padding:22px 32px;border-radius:16px;margin:0;align-self:flex-start}
+
+.route{display:flex;justify-content:space-between;border-top:3px dashed #B59C80;padding-top:34px}
+.stop{display:flex;flex-direction:column;align-items:center;gap:14px}
+.stop img{height:56px;width:auto;image-rendering:pixelated}
+.stop p{font-family:'Anonymous Pro',monospace;font-size:26px;letter-spacing:3px;margin:0;color:#6B5040;text-transform:uppercase}
+/* v2 additions */
+.question{font-family:'Lora',serif;font-style:italic;font-size:64px;line-height:1.2;margin:30px 0 0;color:var(--cream);max-width:1000px}
+.gate{display:flex;flex-direction:column;gap:0;margin-top:60px;width:1200px;align-self:center}
+.gate-row{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #3A2E25;padding:26px 10px}
+.gate-row p{margin:0}
+.gate-k{font-family:'Anonymous Pro',monospace;font-size:34px;letter-spacing:8px;color:var(--muted)}
+.gate-v{font-family:'Anton',sans-serif;font-size:110px;line-height:1;color:var(--gold);letter-spacing:4px}
+.boarding{font-family:'Anton',sans-serif;font-size:72px;margin:0;color:var(--orange);letter-spacing:6px;text-align:center}
+.blink{animation:blink 1.6s ease-in-out 3}
+@keyframes blink{50%{opacity:.35}}
+.chips{display:flex;flex-wrap:wrap;gap:14px}
+.chip{font-family:'Anonymous Pro',monospace;font-size:25px;margin:0;padding:10px 20px;border-radius:40px;border:2px solid var(--orange);color:var(--gold)}
+.keys2{display:flex;gap:14px;align-items:center}
+.k2{width:84px;height:84px;border:3px solid var(--cream);border-bottom-width:9px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.k2 p{font-family:'Anton',sans-serif;font-size:42px;margin:0;color:var(--cream)}
+.k2.w{width:auto;padding:0 18px}
+.karr{font-size:28px;margin:0;color:var(--beige)}
+.statement{font-family:'Anton',sans-serif;font-size:46px;line-height:1.15;margin:0;color:var(--cream);text-transform:uppercase}
+.statement .hl{color:var(--orange)}
+.goalsrow{width:100%;height:auto;image-rendering:pixelated}
+.mystery{display:flex;gap:40px;margin-top:70px}
+.mys{width:300px;height:340px;border-radius:30px;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transform:rotate(-3deg)}
+.mys:nth-child(2n){transform:rotate(3deg)}
+.mys .q{font-family:'Anton',sans-serif;font-size:170px;line-height:1;margin:0;color:var(--orange)}
+.mys .s{font-family:'Anonymous Pro',monospace;font-size:28px;letter-spacing:4px;margin:0;color:var(--cream)}
+.giant2{font-family:'Anton',sans-serif;font-size:140px;line-height:.98;margin:0;color:var(--ink);text-transform:uppercase}
+.lead-dark{font-size:40px;line-height:1.35;margin:30px 0 0;color:var(--ink)}
+.prets{display:flex;gap:60px;align-items:center;flex:1;margin-top:30px}
+.prets img.menu{width:1000px;height:567px;image-rendering:pixelated;border:6px solid #3A2E25;border-radius:18px;flex:none}
+.pcol{display:flex;flex-direction:column;gap:26px}
+.pline{display:flex;align-items:center;gap:22px}
+.pline img{width:64px;height:64px;image-rendering:pixelated;flex:none}
+.pline p{margin:0;font-size:30px;line-height:1.3;color:var(--cream)}
+.pline b{color:var(--gold)}
+.bet{font-family:'Lora',serif;font-style:italic;font-size:44px;line-height:1.25;margin:10px 0 0;color:var(--orange)}
+.teaser{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.teaser img{width:100%;height:auto;image-rendering:pixelated;border-radius:28px;border:8px solid var(--cream)}
+.play{display:flex;align-items:center;justify-content:center;gap:30px;margin-top:44px}
+.play .tri{width:0;height:0;border-left:70px solid var(--orange);border-top:42px solid transparent;border-bottom:42px solid transparent}
+.play p{font-family:'Anton',sans-serif;font-size:80px;margin:0;color:var(--cream);text-transform:uppercase}
+.verso{display:flex;gap:50px;margin-top:40px;align-items:stretch}
+.passes{display:flex;flex-direction:column;gap:26px;width:640px;flex:none}
+.mini{display:flex;border-radius:20px;overflow:hidden;background:var(--cream)}
+.mini .stub{width:26px;background:var(--orange)}
+.mini .body{padding:24px 30px;display:flex;flex-direction:column;gap:6px}
+.mini .who{font-family:'Anonymous Pro',monospace;font-size:26px;letter-spacing:4px;margin:0;color:#6B5040}
+.mini .dest{font-family:'Anton',sans-serif;font-size:72px;line-height:1;margin:0;color:var(--ink)}
+.mini .what{font-size:30px;margin:0;color:#4A3426}
+.punch{font-family:'Lora',serif;font-style:italic;font-size:50px;line-height:1.25;margin:44px 0 0;color:var(--gold)}
+.hublot{width:1080px;height:612px}
+.side{min-width:0;gap:18px}
+.world .country{font-size:72px}
+.world .keys2{flex-wrap:wrap;gap:10px}
+.world .k2{width:64px;height:64px;border-bottom-width:7px}
+.world .k2 p{font-size:32px}
+.world .k2.w{width:auto}
+.world .karr{font-size:24px}
+.world .statement{font-size:40px}
+.world .chip{font-size:23px;padding:8px 16px}
+.world .hostess{font-size:31px}
+.orange .foot p{color:#5A2A0C}
+
+
+html,body{margin:0;height:100%;background:#0d0a08;overflow:hidden}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;visibility:hidden;opacity:0}
+#stage>section.on{visibility:visible;opacity:1;z-index:2}
+#stage>section.on.t-fade{animation:vfade .6s ease both}
+#stage>section.on.t-push.fwd{animation:vpushL .65s cubic-bezier(.2,.7,.2,1) both}
+#stage>section.on.t-push.back{animation:vpushR .65s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vfade{from{opacity:0}to{opacity:1}}
+@keyframes vpushL{from{transform:translateX(100%)}to{transform:none}}
+@keyframes vpushR{from{transform:translateX(-100%)}to{transform:none}}
+#stage>section:not(.on) .rise{animation:none}
+.fragment{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
+.fragment.shown{opacity:1;transform:none}
+section#teaser{padding:0!important;background:#000!important}
+section#teaser video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#sound{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);z-index:20;display:none;
+  font:600 18px 'DM Sans',sans-serif;background:#F07A2B;color:#1E1410;border:0;border-radius:40px;padding:14px 28px;cursor:pointer}
+#count{position:fixed;right:18px;bottom:14px;z-index:25;font:14px 'Anonymous Pro',monospace;color:rgba(243,230,211,.45);letter-spacing:2px}
+#help{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(13,10,8,.92);cursor:pointer}
+#help .box{background:#F3E6D3;color:#1E1410;border-radius:22px;padding:40px 54px;max-width:640px;font:18px/1.6 'DM Sans',sans-serif;box-shadow:10px 10px 0 #F07A2B}
+#help h1{font:400 54px 'Anton',sans-serif;margin:0 0 6px;letter-spacing:1px}
+#help kbd{font:700 15px 'Anonymous Pro',monospace;background:#1E1410;color:#F2C14E;border-radius:6px;padding:3px 9px;margin-right:6px}
+#help .go{margin-top:22px;font:400 28px 'Anton',sans-serif;color:#E0621A;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="dark" data-transition="fade">
+<p class="label rise" style="--i:0">Trip Trap Airlines · Vol TT 2026</p>
+<div class="cover-grid">
+<div>
+<p class="logo rise" style="--i:1">TRIP<br>TRAP</p>
+<p class="question rise" style="--i:2">Avez-vous déjà fait le tour du monde ?</p>
+</div>
+<div class="board rise" style="--i:3">
+<div class="brow"><p class="hd">VOL</p><p class="hd">DESTINATION</p><p class="hd">STATUT</p></div>
+<div class="brow"><p>TT 01</p><p>???</p><p class="ok">EMBARQUEMENT</p></div>
+<div class="brow"><p>TT 02</p><p>???</p><p class="late">RETARDÉ</p></div>
+<div class="brow"><p>TT 04</p><p>???</p><p class="bad">ANNULÉ ?</p></div>
+<div class="brow"><p>TT 08</p><p>???</p><p class="bad">PERDU</p></div>
+</div>
+</div>
+<div class="foot"><p>Teikinui · Julien · Najet</p><p>Epitech 2026</p></div>
+</section>
+<section id="embarquement" class="dark" data-transition="fade">
+<p class="boarding rise blink" style="--i:0">EMBARQUEMENT IMMÉDIAT</p>
+<div class="pass rise" style="--i:1;height:600px;margin-top:50px">
+<div class="pass-main">
+<div class="pass-top"><p>TRIP TRAP AIRLINES</p><p class="sub">CARTE D'EMBARQUEMENT</p></div>
+<div class="fields">
+<div class="f"><p class="k">PASSAGER</p><p class="v">Vous</p></div>
+<div class="f"><p class="k">VOL</p><p class="v">TT 2026</p></div>
+<div class="f"><p class="k">DÉPART</p><p class="v">Maintenant</p></div>
+<div class="f"><p class="k">ESCALES</p><p class="v">8 pays</p></div>
+<div class="f"><p class="k">DURÉE / ESCALE</p><p class="v">03:00</p></div>
+<div class="f"><p class="k">DESTINATION</p><p class="v" style="color:#B84A10">???</p></div>
+</div>
+</div>
+<div class="pass-stub">
+<div class="f"><p class="k">PORTE</p><p class="v">01</p></div>
+<div class="f"><p class="k">SIÈGE</p><p class="v">1A, hublot</p></div>
+<div class="barcode"></div>
+</div>
+</div>
+</section>
+<section id="tahiti" class="world" data-transition="fade">
+<img class="hublot rise" style="--i:0" src="img/tahiti.png" alt="Le niveau Tahiti du jeu">
+<div class="side">
+<p class="label rise" style="--i:1">Escale 01 · Tahiti</p>
+<p class="label rise" style="--i:1;color:var(--beige);letter-spacing:3px">Vous êtes arrivés</p>
+<h2 class="country rise" style="--i:1;font-size:84px;line-height:1.05">Bienvenue<br>à Tahiti</h2>
+<p class="hostess rise" style="--i:2">Un jeu de plateforme 2D : vous êtes le voyageur, le monde est votre parcours.</p>
+<div class="chips rise" style="--i:3"><p class="chip">Trip = le voyage</p><p class="chip">Trap = le piège</p></div>
+<div class="keys2 rise" style="--i:4"><div class="k2"><p>←</p></div><div class="k2"><p>→</p></div><div class="k2"><p>↑</p></div><p class="karr">les flèches pour voyager dans le pays</p></div>
+<div class="goal rise" style="--i:5"><img src="img/goal_tahiti.png" alt="L'ananas"><p>Un groupe multiculturel :<br><b>le but est de faire découvrir des cultures par notre jeu.</b></p></div>
+</div>
+</section>
+<section id="panier" class="orange" data-transition="fade">
+<p class="label rise" style="--i:0">Service à bord</p>
+<p class="giant2 rise" style="--i:1;margin-top:20px">Ces produits vous<br>disent quelque chose ?</p>
+<div class="mystery rise" style="--i:2">
+<div class="mys"><p class="q">?</p><p class="s">SACHET 1</p></div>
+<div class="mys"><p class="q">?</p><p class="s">SACHET 2</p></div>
+<div class="mys"><p class="q">?</p><p class="s">SACHET 3</p></div>
+<div class="mys"><p class="q">?</p><p class="s">SACHET 4</p></div>
+</div>
+<p class="lead-dark rise" style="--i:3">Une saveur, un pays. Un pays, une règle du jeu.</p>
+</section>
+<section id="turquie" class="world" data-transition="push">
+<img class="hublot rise" style="--i:0" src="img/turquie.png" alt="Le niveau Turquie du jeu">
+<div class="side">
+<p class="label rise" style="--i:1">Escale 02 · Turquie</p>
+<p class="label rise" style="--i:1;color:var(--beige);letter-spacing:3px">Sachet 1 : les baklavas</p>
+<h2 class="country rise" style="--i:1;font-size:84px;line-height:1.05">Votre porte<br>de sortie</h2>
+<div class="goal rise" style="--i:2"><img src="img/goal_turquie.png" alt="Le baklava"><p>Ici, <b>le baklava</b>.<br>Vous l'attrapez : pays suivant.</p></div>
+<img class="goalsrow rise" style="--i:3" src="img/goals_row.png" alt="Les 8 objets à attraper, un par pays">
+<p class="statement rise" style="--i:4">Un objet par pays.<br><span class="hl">3 minutes</span> pour l'attraper.</p>
+<p class="taunt rise" style="--i:5">«&nbsp;Regarde la mosaïque, pas tes pieds.&nbsp;»</p>
+</div>
+</section>
+<section id="vietnam" class="world" data-transition="push">
+<img class="hublot rise" style="--i:0" src="img/vietnam.png" alt="Le niveau Vietnam du jeu">
+<div class="side">
+<p class="label rise" style="--i:1">Escale 03 · Vietnam</p>
+<p class="label rise" style="--i:1;color:var(--beige);letter-spacing:3px">Sachet 2 : un chapeau conique</p>
+<h2 class="country rise" style="--i:1;font-size:84px;line-height:1.05">Quel comité<br>d'accueil ?</h2>
+<p class="hostess fragment">Un comité d'accueil, c'est ce qui vous attend à l'arrivée. Ici, ce sont <b>les pièges</b>.</p>
+<div class="goal fragment"><img src="img/t_spike_floor.png" alt="Des pics"><p>Un piège : <b>un obstacle caché</b> qui se déclenche quand vous approchez, et qui vous tue.</p></div>
+<div class="keys2 fragment"><div class="k2"><p>←</p></div><p class="karr">va à droite</p><div class="k2"><p>→</p></div><p class="karr">va à gauche</p></div>
+<p class="statement fragment">Un jeu de rage :<br><span class="hl">chaque pays vous ment.</span></p>
+<p class="taunt rise" style="--i:3">«&nbsp;Gauche, c'est à droite. Ou l'inverse ?&nbsp;»</p>
+</div>
+</section>
+<section id="srilanka" class="world" data-transition="push">
+<img class="hublot rise" style="--i:0" src="img/srilanka_death.png" alt="Le niveau Sri Lanka du jeu">
+<div class="side">
+<p class="label rise" style="--i:1">Escale 04 · Sri Lanka</p>
+<p class="label rise" style="--i:1;color:var(--beige);letter-spacing:3px">Sachet 3 : la cannelle</p>
+<h2 class="country rise" style="--i:1;font-size:84px;line-height:1.05">Combien de vies<br>avez-vous ?</h2>
+<p class="statement fragment"><span class="hl">Zéro.</span> Vous mourez ?<br>Retour au début du pays,<br>le chrono continue.</p>
+<div class="chips fragment"><p class="chip">L'écran tremble</p><p class="chip">Le pays se moque de vous</p><p class="chip">25 voix enregistrées par nous</p><p class="chip">Un compteur de morts</p></div>
+<p class="taunt rise" style="--i:3">«&nbsp;Le singe vise bien, hein ?&nbsp;»</p>
+</div>
+</section>
+<section id="france" class="world" data-transition="push">
+<img class="hublot rise" style="--i:0" src="img/france.png" alt="Le niveau France du jeu">
+<div class="side">
+<p class="label rise" style="--i:1">Escale 05 · France</p>
+<p class="label rise" style="--i:1;color:var(--beige);letter-spacing:3px">Sachet 4 : les viennoiseries</p>
+<h2 class="country rise" style="--i:1;font-size:84px;line-height:1.05">Tout n'est pas<br>un piège</h2>
+<p class="hostess rise" style="--i:2">Notre pays d'amour vous fait un cadeau.</p>
+<div class="goal rise" style="--i:2"><img src="img/croissant_painting.png" alt="Le croissant bonus"><p>Le croissant, dans un tableau :<br><b>+60 % de vitesse, +15 % de saut, 4 secondes.</b></p></div>
+<p class="statement rise" style="--i:3">Juste assez pour franchir<br>un trou de <span class="hl">8 cases</span>.</p>
+<div class="chips rise" style="--i:4"><p class="chip">Sans croissant : impossible</p><p class="chip">Encore faut-il l'attraper</p></div>
+<p class="taunt rise" style="--i:5">«&nbsp;Un croissant, ça donne des ailes ?&nbsp;»</p>
+</div>
+</section>
+<section id="voyageurs" class="" data-transition="fade">
+<p class="label rise" style="--i:0">Notre réseau</p>
+<h2 class="h rise" style="--i:1">8 pays, 8 cultures, <span class="o">8 voyageurs</span></h2>
+<img class="lineup rise" style="--i:2" src="img/lineup.png" alt="Les 8 voyageurs du jeu, un par pays">
+<div class="route rise" style="--i:3;border-top-color:#3A2E25"><div class="stop"><img src="img/flag_tahiti.png" alt="Drapeau"><p style="color:var(--beige)">Tahiti</p></div><div class="stop"><img src="img/flag_chine.png" alt="Drapeau"><p style="color:var(--beige)">Chine</p></div><div class="stop"><img src="img/flag_tunisie.png" alt="Drapeau"><p style="color:var(--beige)">Tunisie</p></div><div class="stop"><img src="img/flag_vietnam.png" alt="Drapeau"><p style="color:var(--beige)">Vietnam</p></div><div class="stop"><img src="img/flag_srilanka.png" alt="Drapeau"><p style="color:var(--beige)">Sri Lanka</p></div><div class="stop"><img src="img/flag_turquie.png" alt="Drapeau"><p style="color:var(--beige)">Turquie</p></div><div class="stop"><img src="img/flag_france.png" alt="Drapeau"><p style="color:var(--beige)">France</p></div><div class="stop"><img src="img/flag_laponie.png" alt="Drapeau"><p style="color:var(--beige)">Laponie</p></div></div>
+<div class="chips rise" style="--i:4;margin-top:34px;justify-content:center"><p class="chip">Un voyageur, un décor, un drapeau par pays</p><p class="chip">Le pays de départ se choisit dans le hall de l'aéroport</p></div>
+</section>
+<section id="prets" class="dark" data-transition="fade">
+<p class="label rise" style="--i:0">Dernier appel</p>
+<h2 class="h rise" style="--i:1;font-size:92px">Êtes-vous prêts à faire <span class="o">le tour du monde ?</span></h2>
+<div class="prets">
+<img class="menu rise" style="--i:2" src="img/menu.png" alt="Le hall des départs du jeu, avec les bombes de difficulté">
+<div class="pcol rise" style="--i:3">
+<div class="pline"><img src="img/icon_bomb.png" alt="Bombe"><p><b>Chine, Tunisie, Laponie</b> : 3 bombes. Statut : annulé ?</p></div>
+<div class="pline"><img src="img/icon_skull.png" alt="Tête de mort"><p><b>Un compteur de morts</b>, en haut de l'écran.</p></div>
+<div class="pline"><img src="img/medal_gold.png" alt="Médaille"><p><b>Une médaille par pays</b> : or sous 5 morts, argent sous 15. Elle reste.</p></div>
+<p class="bet fragment">Votre pari : combien de morts à Tahiti ?</p>
+</div></div>
+</section>
+<section id="teaser" class="dark" data-transition="fade"><video src="img/teaser.mp4" poster="img/teaser_poster.png" playsinline preload="auto"></video></section>
+<section id="verso" class="dark" data-transition="push">
+<p class="label rise" style="--i:0">Embarquement réussi</p>
+<h2 class="h rise" style="--i:1;font-size:88px">Retournez votre <span class="o">carte d'embarquement</span></h2>
+<div class="verso">
+<div class="passes rise" style="--i:2">
+<div class="mini"><div class="stub"></div><div class="body"><p class="who">PASSAGER ALEXIS</p><p class="dest">TURQUIE</p><p class="what">le derviche vous fait tourner la tête</p></div></div>
+<div class="mini"><div class="stub"></div><div class="body"><p class="who">PASSAGER HUGO</p><p class="dest">FRANCE</p><p class="what">le croissant vous fait voler</p></div></div>
+</div>
+<p class="code rise" style="--i:3;flex:1"><span class="k">Trap</span> alexis = <span class="k">new</span> Dervish(…);
+<span class="k">Trap</span> hugo   = <span class="k">new</span> Croissant(…);
+
+<span class="k">for</span> (<span class="k">Trap</span> trap : traps) {
+    trap.update(dt);
+}
+<span class="c">// un seul appel… des voyages différents</span></p>
+</div>
+<p class="punch fragment">Même carte, même appel : l'un vous tue, l'autre vous aide. Le polymorphisme était au cœur de votre voyage.</p>
+</section>
+<section id="jouer" class="orange" data-transition="fade">
+<p class="label rise" style="--i:0">Embarquement immédiat · Porte : la mort</p>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px">
+<p class="giant rise" style="--i:1">À vous<br>de jouer !</p>
+<p class="lead-dark rise" style="--i:2">Gardez vos paniers : le voyage commence maintenant.<br>Vos paris seront vérifiés au compteur de morts.</p>
+</div>
+<div class="foot"><p>Trip Trap Airlines vous souhaite un bon vol</p><p>Vol TT 2026</p></div>
+</section>
+</div>
+<button id="sound">🔊 Activer le son du teaser</button>
+<div id="count"></div>
+<div id="help"><div class="box">
+<h1>TRIP TRAP · Le voyage</h1>
+<p><kbd>→</kbd><kbd>espace</kbd> ou clic : avancer (les éléments apparaissent un par un)<br>
+<kbd>←</kbd> : revenir<br>
+<kbd>F</kbd> : plein écran<br>
+<kbd>R</kbd> : relancer le teaser</p>
+<p>Le teaser démarre tout seul, avec le son, dès que tu arrives sur sa slide.</p>
+<p class="go">Appuie sur une touche pour embarquer ✈</p>
+</div></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')];
+const stage=document.getElementById('stage'),
+      count=document.getElementById('count'),snd=document.getElementById('sound'),help=document.getElementById('help');
+let cur=-1;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);
+  stage.style.transform=`scale(${k}) translate(-50%,-50%)`;}
+addEventListener('resize',fit);fit();
+function frags(s){return [...s.querySelectorAll('.fragment')];}
+function playVideo(s){const v=s.querySelector('video');if(!v)return;
+  v.currentTime=0;v.muted=false;snd.style.display='none';
+  v.play().catch(()=>{v.muted=true;v.play();snd.style.display='block';});}
+function stopVideos(){document.querySelectorAll('video').forEach(v=>{v.pause();v.currentTime=0;});snd.style.display='none';}
+function go(i,dir,allShown){
+  if(i<0||i>=S.length)return;
+  stopVideos();
+  S.forEach(s=>s.classList.remove('on','fwd','back','t-fade','t-push'));
+  const s=S[i];
+  frags(s).forEach(f=>f.classList.toggle('shown',!!allShown));
+  void s.offsetWidth;
+  s.classList.add('on',dir<0?'back':'fwd','t-'+(s.dataset.transition||'fade'));
+  cur=i;
+  count.textContent=(i+1)+' / '+S.length;
+  history.replaceState(null,'','#'+(i+1));
+  playVideo(s);
+}
+function next(){const f=frags(S[cur]).find(x=>!x.classList.contains('shown'));
+  if(f){f.classList.add('shown');return;} go(cur+1,1);}
+function prev(){const sh=frags(S[cur]).filter(x=>x.classList.contains('shown'));
+  if(sh.length){sh[sh.length-1].classList.remove('shown');return;} go(cur-1,-1,true);}
+function closeHelp(){help.style.display='none';}
+addEventListener('keydown',e=>{
+  if(help.style.display!=='none'){closeHelp();if(['ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();}return;}
+  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='Home')go(0,-1);
+  else if(e.key==='End')go(S.length-1,1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  else if(e.key==='r'||e.key==='R'){playVideo(S[cur]);}
+});
+document.addEventListener('click',e=>{
+  if(e.target===snd){const v=S[cur].querySelector('video');if(v){v.muted=false;v.currentTime=0;v.play();}snd.style.display='none';return;}
+  if(help.style.display!=='none'){closeHelp();return;}
+  (e.clientX<innerWidth*0.25)?prev():next();
+});
+if(location.search.includes("nohelp"))closeHelp();
+const start=parseInt(location.hash.slice(1))||1;
+go(Math.min(Math.max(start,1),S.length)-1,1);
+</script>
+</body>
+</html>
